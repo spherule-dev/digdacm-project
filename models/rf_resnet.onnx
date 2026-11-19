@@ -1,0 +1,1716 @@
+
+pytorch2.14.0+rocm10.1.0:∂Ó
+ú
+	rf_signal
+val_0selectnode_select"Gather*
+axis†J8
+	namespace+: __main__.RFResNet/select: aten.select.intJJ
+pkg.torch.onnx.class_hierarchy(['__main__.RFResNet', 'aten.select.int']JÉ
+pkg.torch.onnx.fx_nodei%select : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%x, 1, 0), kwargs = {})J,
+pkg.torch.onnx.name_scopes['', 'select']J£
+pkg.torch.onnx.stack_traceÑFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 44, in forward
+    snr = x[:, 0, 0].unsqueeze(1) / 35.0
+®
+select
+val_0select_1node_select_1"Gather*
+axis†J:
+	namespace-: __main__.RFResNet/select_1: aten.select.intJJ
+pkg.torch.onnx.class_hierarchy(['__main__.RFResNet', 'aten.select.int']Jä
+pkg.torch.onnx.fx_nodep%select_1 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select, 1, 0), kwargs = {})J.
+pkg.torch.onnx.name_scopes['', 'select_1']J£
+pkg.torch.onnx.stack_traceÑFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 44, in forward
+    snr = x[:, 0, 0].unsqueeze(1) / 35.0
+π
+select_1
+val_6	unsqueezenode_unsqueeze"	UnsqueezeJB
+	namespace5: __main__.RFResNet/unsqueeze: aten.unsqueeze.defaultJQ
+pkg.torch.onnx.class_hierarchy/['__main__.RFResNet', 'aten.unsqueeze.default']Jë
+pkg.torch.onnx.fx_nodew%unsqueeze : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%select_1, 1), kwargs = {})J/
+pkg.torch.onnx.name_scopes['', 'unsqueeze']J£
+pkg.torch.onnx.stack_traceÑFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 44, in forward
+    snr = x[:, 0, 0].unsqueeze(1) / 35.0
+Ö
+	unsqueeze
+val_2divnode_div"DivJ5
+	namespace(: __main__.RFResNet/div: aten.div.TensorJJ
+pkg.torch.onnx.class_hierarchy(['__main__.RFResNet', 'aten.div.Tensor']Jà
+pkg.torch.onnx.fx_noden%div : [num_users=1] = call_function[target=torch.ops.aten.div.Tensor](args = (%unsqueeze, 35.0), kwargs = {})J)
+pkg.torch.onnx.name_scopes['', 'div']J£
+pkg.torch.onnx.stack_traceÑFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 44, in forward
+    snr = x[:, 0, 0].unsqueeze(1) / 35.0
+∞
+	rf_signal
+val_6
+val_10
+val_6
+val_6slice_1node_slice_1"SliceJ;
+	namespace.: __main__.RFResNet/slice_1: aten.slice.TensorJL
+pkg.torch.onnx.class_hierarchy*['__main__.RFResNet', 'aten.slice.Tensor']Jú
+pkg.torch.onnx.fx_nodeÅ%slice_1 : [num_users=1] = call_function[target=torch.ops.aten.slice.Tensor](args = (%x, 1, 1, 9223372036854775807), kwargs = {})J-
+pkg.torch.onnx.name_scopes['', 'slice_1']Jé
+pkg.torch.onnx.stack_tracepFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 45, in forward
+    iq = x[:, 1:, :]
+À	
+slice_1
+conv1.weight
+
+conv1.biasgetitemnode_Conv_155"Conv*
+group†*
+pads@@†*
+auto_pad"NOTSET†*
+strides@†*
+	dilations@†*
+kernel_shape@†J•
+	namespaceó: __main__.RFResNet/bn1: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJñ
+pkg.torch.onnx.class_hierarchyt['__main__.RFResNet', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']Jî
+pkg.torch.onnx.fx_node˘%_native_batch_norm_legit_no_training : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d, %p_bn1_weight, %p_bn1_bias, %b_bn1_running_mean, %b_bn1_running_var, 0.1, 1e-05), kwargs = {})JQ
+pkg.torch.onnx.name_scopes3['', 'bn1', '_native_batch_norm_legit_no_training']Jµ
+pkg.torch.onnx.stack_traceñFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 47, in forward
+    x = self.relu(self.bn1(self.conv1(iq)))
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
+    return F.batch_norm(
+˝
+getitemrelu	node_relu"ReluJ_
+	namespaceR: __main__.RFResNet/relu: torch.nn.modules.activation.ReLU/relu: aten.relu.defaultJp
+pkg.torch.onnx.class_hierarchyN['__main__.RFResNet', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JÑ
+pkg.torch.onnx.fx_nodej%relu : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%getitem,), kwargs = {})J2
+pkg.torch.onnx.name_scopes['', 'relu', 'relu']JÃ
+pkg.torch.onnx.stack_trace≠File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 47, in forward
+    x = self.relu(self.bn1(self.conv1(iq)))
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+—	
+relu
+conv2.weight
+
+conv2.bias	getitem_3node_Conv_156"Conv*
+group†*
+pads@@†*
+auto_pad"NOTSET†*
+strides@†*
+	dilations@†*
+kernel_shape@†Jß
+	namespaceô: __main__.RFResNet/bn2: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_1: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJñ
+pkg.torch.onnx.class_hierarchyt['__main__.RFResNet', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']Jò
+pkg.torch.onnx.fx_node˝%_native_batch_norm_legit_no_training_1 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d_1, %p_bn2_weight, %p_bn2_bias, %b_bn2_running_mean, %b_bn2_running_var, 0.1, 1e-05), kwargs = {})JS
+pkg.torch.onnx.name_scopes5['', 'bn2', '_native_batch_norm_legit_no_training_1']J¥
+pkg.torch.onnx.stack_traceïFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 51, in forward
+    x = self.relu(self.bn2(self.conv2(x)))
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ä
+	getitem_3relu_1node_relu_1"ReluJa
+	namespaceT: __main__.RFResNet/relu: torch.nn.modules.activation.ReLU/relu_1: aten.relu.defaultJp
+pkg.torch.onnx.class_hierarchyN['__main__.RFResNet', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jà
+pkg.torch.onnx.fx_noden%relu_1 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_3,), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'relu', 'relu_1']JÀ
+pkg.torch.onnx.stack_trace¨File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 51, in forward
+    x = self.relu(self.bn2(self.conv2(x)))
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+»	
+relu_1
+conv3.weight
+
+conv3.bias	getitem_6node_Conv_157"Conv*
+group†*
+pads@@†*
+auto_pad"NOTSET†*
+strides@†*
+	dilations@†*
+kernel_shape@†Jß
+	namespaceô: __main__.RFResNet/bn3: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_2: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJñ
+pkg.torch.onnx.class_hierarchyt['__main__.RFResNet', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']Jò
+pkg.torch.onnx.fx_node˝%_native_batch_norm_legit_no_training_2 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d_2, %p_bn3_weight, %p_bn3_bias, %b_bn3_running_mean, %b_bn3_running_var, 0.1, 1e-05), kwargs = {})JS
+pkg.torch.onnx.name_scopes5['', 'bn3', '_native_batch_norm_legit_no_training_2']J©
+pkg.torch.onnx.stack_traceäFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 52, in forward
+    x = self.bn3(self.conv3(x))
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
+    return F.batch_norm(
+ˆ
+	getitem_6
+reluaddnode_add"AddJ5
+	namespace(: __main__.RFResNet/add: aten.add.TensorJJ
+pkg.torch.onnx.class_hierarchy(['__main__.RFResNet', 'aten.add.Tensor']Jâ
+pkg.torch.onnx.fx_nodeo%add : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_6, %relu), kwargs = {})J)
+pkg.torch.onnx.name_scopes['', 'add']Jî
+pkg.torch.onnx.stack_tracevFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 53, in forward
+    x = self.relu(x + res)
+Ó
+addrelu_2node_relu_2"ReluJa
+	namespaceT: __main__.RFResNet/relu: torch.nn.modules.activation.ReLU/relu_2: aten.relu.defaultJp
+pkg.torch.onnx.class_hierarchyN['__main__.RFResNet', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JÇ
+pkg.torch.onnx.fx_nodeh%relu_2 : [num_users=2] = call_function[target=torch.ops.aten.relu.default](args = (%add,), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'relu', 'relu_2']Jª
+pkg.torch.onnx.stack_traceúFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 53, in forward
+    x = self.relu(x + res)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+Ì
+relu_2
+shortcut.0.weight
+shortcut.0.bias	getitem_9node_Conv_158"Conv*
+group†*
+pads@ @ †*
+auto_pad"NOTSET†*
+strides@†*
+	dilations@†*
+kernel_shape@†Jﬁ
+	namespace–: __main__.RFResNet/shortcut: torch.nn.modules.container.Sequential/shortcut.1: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_3: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJ¿
+pkg.torch.onnx.class_hierarchyù['__main__.RFResNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']J¥
+pkg.torch.onnx.fx_nodeô%_native_batch_norm_legit_no_training_3 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d_3, %p_shortcut_1_weight, %p_shortcut_1_bias, %b_shortcut_1_running_mean, %b_shortcut_1_running_var, 0.1, 1e-05), kwargs = {})Jf
+pkg.torch.onnx.name_scopesH['', 'shortcut', 'shortcut.1', '_native_batch_norm_legit_no_training_3']J¥
+pkg.torch.onnx.stack_traceïFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 56, in forward
+    res = self.shortcut(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
+    return F.batch_norm(
+‘	
+relu_2
+conv4.weight
+
+conv4.bias
+getitem_12node_Conv_159"Conv*
+group†*
+pads@@†*
+auto_pad"NOTSET†*
+strides@†*
+	dilations@†*
+kernel_shape@†Jß
+	namespaceô: __main__.RFResNet/bn4: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_4: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJñ
+pkg.torch.onnx.class_hierarchyt['__main__.RFResNet', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']Jò
+pkg.torch.onnx.fx_node˝%_native_batch_norm_legit_no_training_4 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d_4, %p_bn4_weight, %p_bn4_bias, %b_bn4_running_mean, %b_bn4_running_var, 0.1, 1e-05), kwargs = {})JS
+pkg.torch.onnx.name_scopes5['', 'bn4', '_native_batch_norm_legit_no_training_4']J¥
+pkg.torch.onnx.stack_traceïFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 57, in forward
+    x = self.relu(self.bn4(self.conv4(x)))
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
+    return F.batch_norm(
+å
+
+getitem_12relu_3node_relu_3"ReluJa
+	namespaceT: __main__.RFResNet/relu: torch.nn.modules.activation.ReLU/relu_3: aten.relu.defaultJp
+pkg.torch.onnx.class_hierarchyN['__main__.RFResNet', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jâ
+pkg.torch.onnx.fx_nodeo%relu_3 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_12,), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'relu', 'relu_3']JÀ
+pkg.torch.onnx.stack_trace¨File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 57, in forward
+    x = self.relu(self.bn4(self.conv4(x)))
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+…	
+relu_3
+conv5.weight
+
+conv5.bias
+getitem_15node_Conv_160"Conv*
+group†*
+pads@@†*
+auto_pad"NOTSET†*
+strides@†*
+	dilations@†*
+kernel_shape@†Jß
+	namespaceô: __main__.RFResNet/bn5: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_5: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoConvJñ
+pkg.torch.onnx.class_hierarchyt['__main__.RFResNet', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']Jò
+pkg.torch.onnx.fx_node˝%_native_batch_norm_legit_no_training_5 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%conv1d_5, %p_bn5_weight, %p_bn5_bias, %b_bn5_running_mean, %b_bn5_running_var, 0.1, 1e-05), kwargs = {})JS
+pkg.torch.onnx.name_scopes5['', 'bn5', '_native_batch_norm_legit_no_training_5']J©
+pkg.torch.onnx.stack_traceäFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 58, in forward
+    x = self.bn5(self.conv5(x))
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
+    return F.batch_norm(
+å
+
+getitem_15
+	getitem_9add_1
+node_add_1"AddJ7
+	namespace*: __main__.RFResNet/add_1: aten.add.TensorJJ
+pkg.torch.onnx.class_hierarchy(['__main__.RFResNet', 'aten.add.Tensor']Jë
+pkg.torch.onnx.fx_nodew%add_1 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%getitem_15, %getitem_9), kwargs = {})J+
+pkg.torch.onnx.name_scopes['', 'add_1']Jî
+pkg.torch.onnx.stack_tracevFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 59, in forward
+    x = self.relu(x + res)
+Ú
+add_1relu_4node_relu_4"ReluJa
+	namespaceT: __main__.RFResNet/relu: torch.nn.modules.activation.ReLU/relu_4: aten.relu.defaultJp
+pkg.torch.onnx.class_hierarchyN['__main__.RFResNet', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']JÑ
+pkg.torch.onnx.fx_nodej%relu_4 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%add_1,), kwargs = {})J4
+pkg.torch.onnx.name_scopes['', 'relu', 'relu_4']Jª
+pkg.torch.onnx.stack_traceúFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 59, in forward
+    x = self.relu(x + res)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+œ
+relu_4
+val_53unsqueeze_1node_unsqueeze_1"	UnsqueezeJy
+	namespacel: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/unsqueeze_1: aten.unsqueeze.defaultJ
+pkg.torch.onnx.class_hierarchy]['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.unsqueeze.default']Jí
+pkg.torch.onnx.fx_nodex%unsqueeze_1 : [num_users=1] = call_function[target=torch.ops.aten.unsqueeze.default](args = (%relu_4, -2), kwargs = {})J=
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'unsqueeze_1']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+‚
+unsqueeze_1val_92node_Transpose_92"	Transpose*
+perm@@@ @†Jn
+	namespacea: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/index: aten.index.TensorJz
+pkg.torch.onnx.class_hierarchyX['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.index.Tensor']JØ
+pkg.torch.onnx.fx_nodeî%index : [num_users=1] = call_function[target=torch.ops.aten.index.Tensor](args = (%unsqueeze_1, [None, None, %unsqueeze_5, %minimum]), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'index']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+Â
+val_92
+val_99val_100node_GatherND_100"GatherND*
+
+batch_dims †Jn
+	namespacea: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/index: aten.index.TensorJz
+pkg.torch.onnx.class_hierarchyX['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.index.Tensor']JØ
+pkg.torch.onnx.fx_nodeî%index : [num_users=1] = call_function[target=torch.ops.aten.index.Tensor](args = (%unsqueeze_1, [None, None, %unsqueeze_5, %minimum]), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'index']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+⁄
+val_100index
+node_index"	Transpose*
+perm@@@ @@@†Jn
+	namespacea: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/index: aten.index.TensorJz
+pkg.torch.onnx.class_hierarchyX['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.index.Tensor']JØ
+pkg.torch.onnx.fx_nodeî%index : [num_users=1] = call_function[target=torch.ops.aten.index.Tensor](args = (%unsqueeze_1, [None, None, %unsqueeze_5, %minimum]), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'index']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+Ÿ
+ge
+val_102
+indexmasked_fillnode_masked_fill"WhereJz
+	namespacem: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/masked_fill: aten.masked_fill.ScalarJÄ
+pkg.torch.onnx.class_hierarchy^['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.masked_fill.Scalar']Jô
+pkg.torch.onnx.fx_node%masked_fill : [num_users=23] = call_function[target=torch.ops.aten.masked_fill.Scalar](args = (%index, %ge, 0.0), kwargs = {})J=
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'masked_fill']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¿
+masked_fill
+val_0select_2node_select_2"Gather*
+axis†Jo
+	namespaceb: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_2: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_2 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%masked_fill, 3, 0), kwargs = {})J:
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_2']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+∫
+select_2
+val_0select_3node_select_3"Gather*
+axis†Jo
+	namespaceb: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_3: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jå
+pkg.torch.onnx.fx_noder%select_3 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_2, 4, 0), kwargs = {})J:
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_3']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+∫
+select_2
+val_3select_5node_select_5"Gather*
+axis†Jo
+	namespaceb: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_5: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jå
+pkg.torch.onnx.fx_noder%select_5 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_4, 4, 1), kwargs = {})J:
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_5']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+£
+select_3
+select_5add_6
+node_add_6"AddJl
+	namespace_: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_6: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_6 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%select_3, %select_5), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_6']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+º
+select_2
+val_103select_7node_select_7"Gather*
+axis†Jo
+	namespaceb: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_7: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jå
+pkg.torch.onnx.fx_noder%select_7 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_6, 4, 2), kwargs = {})J:
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_7']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+ù
+add_6
+select_7add_7
+node_add_7"AddJl
+	namespace_: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_7: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jã
+pkg.torch.onnx.fx_nodeq%add_7 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_6, %select_7), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_7']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+º
+select_2
+val_104select_9node_select_9"Gather*
+axis†Jo
+	namespaceb: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_9: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jå
+pkg.torch.onnx.fx_noder%select_9 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_8, 4, 3), kwargs = {})J:
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_9']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+ù
+add_7
+select_9add_8
+node_add_8"AddJl
+	namespace_: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_8: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jã
+pkg.torch.onnx.fx_nodeq%add_8 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_7, %select_9), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_8']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¬
+select_2
+val_105	select_11node_select_11"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_11: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jé
+pkg.torch.onnx.fx_nodet%select_11 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_10, 4, 4), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_11']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+ü
+add_8
+	select_11add_9
+node_add_9"AddJl
+	namespace_: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_9: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jå
+pkg.torch.onnx.fx_noder%add_9 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_8, %select_11), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_9']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¬
+select_2
+val_106	select_13node_select_13"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_13: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jé
+pkg.torch.onnx.fx_nodet%select_13 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_12, 4, 5), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_13']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+§
+add_9
+	select_13add_10node_add_10"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_10: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jç
+pkg.torch.onnx.fx_nodes%add_10 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_9, %select_13), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_10']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¬
+select_2
+val_107	select_15node_select_15"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_15: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jé
+pkg.torch.onnx.fx_nodet%select_15 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_14, 4, 6), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_15']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_10
+	select_15add_11node_add_11"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_11: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_11 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_10, %select_15), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_11']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¬
+select_2
+val_108	select_17node_select_17"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_17: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jé
+pkg.torch.onnx.fx_nodet%select_17 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_16, 4, 7), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_17']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_11
+	select_17add_12node_add_12"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_12: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_12 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_11, %select_17), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_12']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¬
+select_2
+val_109	select_19node_select_19"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_19: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jé
+pkg.torch.onnx.fx_nodet%select_19 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_18, 4, 8), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_19']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_12
+	select_19add_13node_add_13"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_13: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_13 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_12, %select_19), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_13']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¬
+select_2
+val_110	select_21node_select_21"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_21: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jé
+pkg.torch.onnx.fx_nodet%select_21 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_20, 4, 9), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_21']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_13
+	select_21add_14node_add_14"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_14: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_14 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_13, %select_21), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_14']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_111	select_23node_select_23"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_23: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_23 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_22, 4, 10), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_23']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_14
+	select_23add_15node_add_15"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_15: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_15 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_14, %select_23), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_15']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_112	select_25node_select_25"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_25: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_25 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_24, 4, 11), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_25']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_15
+	select_25add_16node_add_16"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_16: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_16 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_15, %select_25), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_16']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_113	select_27node_select_27"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_27: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_27 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_26, 4, 12), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_27']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_16
+	select_27add_17node_add_17"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_17: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_17 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_16, %select_27), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_17']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_114	select_29node_select_29"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_29: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_29 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_28, 4, 13), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_29']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_17
+	select_29add_18node_add_18"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_18: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_18 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_17, %select_29), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_18']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_115	select_31node_select_31"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_31: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_31 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_30, 4, 14), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_31']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_18
+	select_31add_19node_add_19"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_19: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_19 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_18, %select_31), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_19']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_116	select_33node_select_33"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_33: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_33 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_32, 4, 15), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_33']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_19
+	select_33add_20node_add_20"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_20: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_20 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_19, %select_33), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_20']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_117	select_35node_select_35"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_35: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_35 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_34, 4, 16), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_35']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_20
+	select_35add_21node_add_21"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_21: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_21 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_20, %select_35), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_21']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_118	select_37node_select_37"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_37: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_37 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_36, 4, 17), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_37']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_21
+	select_37add_22node_add_22"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_22: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_22 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_21, %select_37), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_22']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_119	select_39node_select_39"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_39: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_39 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_38, 4, 18), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_39']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_22
+	select_39add_23node_add_23"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_23: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_23 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_22, %select_39), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_23']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_120	select_41node_select_41"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_41: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_41 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_40, 4, 19), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_41']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_23
+	select_41add_24node_add_24"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_24: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_24 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_23, %select_41), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_24']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_121	select_43node_select_43"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_43: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_43 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_42, 4, 20), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_43']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_24
+	select_43add_25node_add_25"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_25: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_25 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_24, %select_43), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_25']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_122	select_45node_select_45"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_45: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_45 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_44, 4, 21), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_45']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_25
+	select_45add_26node_add_26"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_26: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_26 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_25, %select_45), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_26']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+√
+select_2
+val_123	select_47node_select_47"Gather*
+axis†Jp
+	namespacec: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/select_47: aten.select.intJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.select.int']Jè
+pkg.torch.onnx.fx_nodeu%select_47 : [num_users=1] = call_function[target=torch.ops.aten.select.int](args = (%select_46, 4, 22), kwargs = {})J;
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'select_47']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+¶
+add_26
+	select_47add_27node_add_27"AddJm
+	namespace`: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/add_27: aten.add.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.add.Tensor']Jé
+pkg.torch.onnx.fx_nodet%add_27 : [num_users=1] = call_function[target=torch.ops.aten.add.Tensor](args = (%add_26, %select_47), kwargs = {})J8
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'add_27']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+»
+add_27
+convert_element_type_defaultdiv_4
+node_div_4"DivJl
+	namespace_: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/div_4: aten.div.TensorJx
+pkg.torch.onnx.class_hierarchyV['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.div.Tensor']J°
+pkg.torch.onnx.fx_nodeÜ%div_4 : [num_users=1] = call_function[target=torch.ops.aten.div.Tensor](args = (%add_27, %convert_element_type_default), kwargs = {})J7
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'div_4']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+•
+div_4
+val_53squeezenode_squeeze"SqueezeJo
+	namespaceb: __main__.RFResNet/avg_pool: torch.nn.modules.pooling.AdaptiveAvgPool1d/squeeze: aten.squeeze.dimJy
+pkg.torch.onnx.class_hierarchyW['__main__.RFResNet', 'torch.nn.modules.pooling.AdaptiveAvgPool1d', 'aten.squeeze.dim']Já
+pkg.torch.onnx.fx_nodem%squeeze : [num_users=1] = call_function[target=torch.ops.aten.squeeze.dim](args = (%div_4, -2), kwargs = {})J9
+pkg.torch.onnx.name_scopes['', 'avg_pool', 'squeeze']J¬
+pkg.torch.onnx.stack_trace£File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 61, in forward
+    x = self.avg_pool(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/pooling.py", line 1474, in forward
+    return F.adaptive_avg_pool1d(input, self.output_size)
+õ
+squeeze
+val_127view	node_view"Reshape*
+	allowzero†Jb
+	namespaceU: __main__.RFResNet/flatten: torch.nn.modules.flatten.Flatten/view: aten.view.defaultJp
+pkg.torch.onnx.class_hierarchyN['__main__.RFResNet', 'torch.nn.modules.flatten.Flatten', 'aten.view.default']Jé
+pkg.torch.onnx.fx_nodet%view : [num_users=1] = call_function[target=torch.ops.aten.view.default](args = (%squeeze, [1, 3072]), kwargs = {})J5
+pkg.torch.onnx.name_scopes['', 'flatten', 'view']Jº
+pkg.torch.onnx.stack_traceùFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 62, in forward
+    x = self.flatten(x)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/flatten.py", line 55, in forward
+    return input.flatten(self.start_dim, self.end_dim)
+í
+view
+divcatnode_cat"Concat*
+axis†J6
+	namespace): __main__.RFResNet/cat: aten.cat.defaultJK
+pkg.torch.onnx.class_hierarchy)['__main__.RFResNet', 'aten.cat.default']Jâ
+pkg.torch.onnx.fx_nodeo%cat : [num_users=1] = call_function[target=torch.ops.aten.cat.default](args = ([%view, %div], 1), kwargs = {})J)
+pkg.torch.onnx.name_scopes['', 'cat']J§
+pkg.torch.onnx.stack_traceÖFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 64, in forward
+    combined = torch.cat((x, snr), dim=1)
+À
+cat
+classifier.0.weight
+classifier.0.bias
+getitem_18node_Gemm_161"Gemm*
+transB†*
+alpha  Ä?†*
+transA †J‚
+	namespace‘: __main__.RFResNet/classifier: torch.nn.modules.container.Sequential/classifier.1: torch.nn.modules.batchnorm.BatchNorm1d/_native_batch_norm_legit_no_training_6: aten._native_batch_norm_legit_no_training.defaultJ:
+!pkg.onnxscript.rewriter.rule_nameFuseBatchNormIntoGemmJ¿
+pkg.torch.onnx.class_hierarchyù['__main__.RFResNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.batchnorm.BatchNorm1d', 'aten._native_batch_norm_legit_no_training.default']J∫
+pkg.torch.onnx.fx_nodeü%_native_batch_norm_legit_no_training_6 : [num_users=1] = call_function[target=torch.ops.aten._native_batch_norm_legit_no_training.default](args = (%linear, %p_classifier_1_weight, %p_classifier_1_bias, %b_classifier_1_running_mean, %b_classifier_1_running_var, 0.1, 1e-05), kwargs = {})Jj
+pkg.torch.onnx.name_scopesL['', 'classifier', 'classifier.1', '_native_batch_norm_legit_no_training_6']Jæ
+pkg.torch.onnx.stack_traceüFile "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 65, in forward
+    return self.classifier(combined)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/batchnorm.py", line 210, in forward
+    return F.batch_norm(
+í
+
+getitem_18relu_5node_relu_5"ReluJú
+	namespaceé: __main__.RFResNet/classifier: torch.nn.modules.container.Sequential/classifier.2: torch.nn.modules.activation.ReLU/relu_5: aten.relu.defaultJô
+pkg.torch.onnx.class_hierarchyw['__main__.RFResNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Jâ
+pkg.torch.onnx.fx_nodeo%relu_5 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%getitem_18,), kwargs = {})JJ
+pkg.torch.onnx.name_scopes,['', 'classifier', 'classifier.2', 'relu_5']J’
+pkg.torch.onnx.stack_trace∂File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 65, in forward
+    return self.classifier(combined)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+´	
+relu_5
+classifier.4.weight
+classifier.4.biaslinear_1node_linear_1"Gemm*
+beta  Ä?†*
+transB†*
+alpha  Ä?†*
+transA †Jû
+	namespaceê: __main__.RFResNet/classifier: torch.nn.modules.container.Sequential/classifier.4: torch.nn.modules.linear.Linear/linear_1: aten.linear.defaultJô
+pkg.torch.onnx.class_hierarchyw['__main__.RFResNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J∑
+pkg.torch.onnx.fx_nodeú%linear_1 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%relu_5, %p_classifier_4_weight, %p_classifier_4_bias), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'classifier', 'classifier.4', 'linear_1']J’
+pkg.torch.onnx.stack_trace∂File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 65, in forward
+    return self.classifier(combined)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+é
+linear_1relu_6node_relu_6"ReluJú
+	namespaceé: __main__.RFResNet/classifier: torch.nn.modules.container.Sequential/classifier.5: torch.nn.modules.activation.ReLU/relu_6: aten.relu.defaultJô
+pkg.torch.onnx.class_hierarchyw['__main__.RFResNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.activation.ReLU', 'aten.relu.default']Já
+pkg.torch.onnx.fx_nodem%relu_6 : [num_users=1] = call_function[target=torch.ops.aten.relu.default](args = (%linear_1,), kwargs = {})JJ
+pkg.torch.onnx.name_scopes,['', 'classifier', 'classifier.5', 'relu_6']J’
+pkg.torch.onnx.stack_trace∂File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 65, in forward
+    return self.classifier(combined)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/activation.py", line 143, in forward
+    return F.relu(input, inplace=self.inplace)
+∑	
+relu_6
+classifier.6.weight
+classifier.6.biaspredicted_modulationnode_linear_2"Gemm*
+beta  Ä?†*
+transB†*
+alpha  Ä?†*
+transA †Jû
+	namespaceê: __main__.RFResNet/classifier: torch.nn.modules.container.Sequential/classifier.6: torch.nn.modules.linear.Linear/linear_2: aten.linear.defaultJô
+pkg.torch.onnx.class_hierarchyw['__main__.RFResNet', 'torch.nn.modules.container.Sequential', 'torch.nn.modules.linear.Linear', 'aten.linear.default']J∑
+pkg.torch.onnx.fx_nodeú%linear_2 : [num_users=1] = call_function[target=torch.ops.aten.linear.default](args = (%relu_6, %p_classifier_6_weight, %p_classifier_6_bias), kwargs = {})JL
+pkg.torch.onnx.name_scopes.['', 'classifier', 'classifier.6', 'linear_2']J’
+pkg.torch.onnx.stack_trace∂File "/tmp/nix-shell-125887-3541287004/ipykernel_270278/3866991497.py", line 65, in forward
+    return self.classifier(combined)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/home/sphere/projects/.venv/lib/python3.12/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+main_graph*V@Bconv1.weightj
+locationrf_resnet.onnx.dataj
+offset0j
+length3584p*ì@B
+conv1.biasJÄúˆ;>3∂ä>3`BΩ^9æË >≤)æ›ÓƒΩå>ÓºM9?æ‡∆%<≤uåΩéﬂ=Kˇæî⁄◊Ωé]æ‚E)=Ñ+>J‘ª"[ôæy©ΩÅ5ËΩ~Ó+Ωã	$;&/±=£¿∑Ω*ü∫ΩKôæß'ëªZ£àΩ^K =?∏>‘⁄åΩ;ı<ÆtãΩ*#æk∏æãæ5˜¯=Â»ÎΩkEHΩOL;g!>>≠rΩ∆[Û=¡º|ﬁææ˘Ÿ„ΩªÆ∫ΩàJ>œó>ï9íΩ“=Øº¨≥ΩrÛΩgjåΩ˘X
+>˜+€º=!»Ωæ≠gæ6<'ºæ,KÅΩ≤ñ°Ω*ì@B
+conv2.biasJÄÙ=∞=∏Â)>Hñ>íBƒ>Úï=êË}øäÅò=ﬂNx>cDÇø†¯>U>∆ø¿=>HáΩ2€[æÃﬁ?¥ÿ—>)§>ƒ>Q=Dª=àu`>!»¨>…X{>Ã˘KΩú? ]>tá>†º>Ê^È=2ﬁç>ßN>>ŒÃ¸>æÙÃ=å0?6û>∞Í€>BAñ>˙d„>o‡Í>é?£>Fü>{Ù/>l–>‡I˙>≠ÿ>Ω‹>RLÎ>‡ª<´Ö3>DÆ?Zˇ¨=∏˚F>I†>u‰K>&§Í>˛è>,â>$B~>8‘€?†¢>˛5É>Œä|>.Fº=*ì@B
+conv3.biasJÄeÙ|æ∞‡≥<r¥Z>êz!Ω ÷RΩ¿˙Kº]§æXWÖΩ¥Ím=u=ÙUΩ>N/AæÄ>RÏ´Ω7Éæ¢I>!]æå⁄>›Zæì
+æ|oΩπe>∂wç=¯›áæíÁΩS≈>^Ò†=údCæ y];çqù>‡ gºäzä=d? ªå>ÚRÇø 
+ª0ΩÚπvæ≈ædÜ,Ω@”;l≥ΩçÅåæﬁ‰µΩt6óΩNûµ= ≤èΩxœ>∏–NΩ`¸ºòÎΩH5i=ı±∑>ÍiˇΩ®çá=ıÿ…=ÁÎ÷>9ø|ó=pòºª˜c> ¿ï;|(∆=÷å√=*SÄB
+conv4.biasj
+locationrf_resnet.onnx.dataj
+offset3584j
+length512p*SÄB
+conv5.biasj
+locationrf_resnet.onnx.dataj
+offset4096j
+length512p*XÄBshortcut.0.biasj
+locationrf_resnet.onnx.dataj
+offset4608j
+length512p*[ÄBclassifier.0.biasj
+locationrf_resnet.onnx.dataj
+offset5120j
+length1024p*ZÄBclassifier.4.biasj
+locationrf_resnet.onnx.dataj
+offset6144j
+length512p*9Bclassifier.6.biasJ sHKædaÜ=n<π<ÂŸª∞ßÈºeá0Ωn8Îºæü|=*Z@@Bconv2.weightj
+locationrf_resnet.onnx.dataj
+offset6656j
+length81920p*[@@Bconv3.weightj
+locationrf_resnet.onnx.dataj
+offset88576j
+length81920p*]Ä@Bconv4.weightj
+locationrf_resnet.onnx.dataj
+offset170496j
+length98304p*_ÄÄBconv5.weightj
+locationrf_resnet.onnx.dataj
+offset268800j
+length196608p*bÄ@Bshortcut.0.weightj
+locationrf_resnet.onnx.dataj
+offset465408j
+length32768p*eÄÅBclassifier.0.weightj
+locationrf_resnet.onnx.dataj
+offset498176j
+length3146752p*eÄÄBclassifier.4.weightj
+locationrf_resnet.onnx.dataj
+offset3644928j
+length131072p*bÄBclassifier.6.weightj
+locationrf_resnet.onnx.dataj
+offset3776000j
+length4096p*Bval_6J       *Bval_10Jˇˇˇˇˇˇˇ*ZBval_99j
+locationrf_resnet.onnx.dataj
+offset3780096j
+length8832p*O	Bgej
+locationrf_resnet.onnx.dataj
+offset3788928j
+length552p*Bval_102J    *ÑBconvert_element_type_defaultJ`  ∞A  ∏A  ∏A  ∏A  ∏A  ∏A  ∏A  ∞A  ∞A  ∏A  ∏A  ∏A  ∏A  ∏A  ∏A  ∞A  ∞A  ∏A  ∏A  ∏A  ∏A  ∏A  ∏A  ∞A*Bval_127J              *Bval_0J        *Bval_2J  B*Bval_3J       *Bval_53J˛ˇˇˇˇˇˇˇ*Bval_103J       *Bval_104J       *Bval_105J       *Bval_106J       *Bval_107J       *Bval_108J       *Bval_109J       *Bval_110J	       *Bval_111J
+       *Bval_112J       *Bval_113J       *Bval_114J       *Bval_115J       *Bval_116J       *Bval_117J       *Bval_118J       *Bval_119J       *Bval_120J       *Bval_121J       *Bval_122J       *Bval_123J       Z∆
+	rf_signal
+
+
+
+ö"=
+/pkg.torch.export.graph_signature.InputSpec.kind
+USER_INPUT"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"&
+!pkg.torch.onnx.original_node_namexbñ
+predicted_modulation
+
+
+"?
+0pkg.torch.export.graph_signature.OutputSpec.kindUSER_OUTPUT"-
+!pkg.torch.onnx.original_node_namelinear_2j"
+conv1.weight
+
+@
+
+j
+
+conv1.bias
+
+
+@j
+
+conv2.bias
+
+
+@j
+
+conv3.bias
+
+
+@j
+
+conv4.bias
+	
+Äj
+
+conv5.bias
+	
+Äj
+shortcut.0.bias
+	
+Äj 
+classifier.0.bias
+	
+Äj◊
+classifier.4.bias
+	
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"8
+!pkg.torch.onnx.original_node_namep_classifier_4_biasj÷
+classifier.6.bias
+
+
+"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone"8
+!pkg.torch.onnx.original_node_namep_classifier_6_biasj"
+conv2.weight
+
+@
+@
+j"
+conv3.weight
+
+@
+@
+j#
+conv4.weight
+
+Ä
+@
+j$
+conv5.weight
+
+Ä
+Ä
+j(
+shortcut.0.weight
+
+Ä
+@
+j'
+classifier.0.weight
+
+
+Ä
+Åj‡
+classifier.4.weight
+
+
+Ä
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone":
+!pkg.torch.onnx.original_node_namep_classifier_4_weightjﬂ
+classifier.6.weight
+	
+
+Ä"<
+/pkg.torch.export.graph_signature.InputSpec.kind	PARAMETER"=
+5pkg.torch.export.graph_signature.InputSpec.persistentNone":
+!pkg.torch.onnx.original_node_namep_classifier_6_weightjX
+val_6
+
+
+"C
+$pkg.onnxscript.optimizer.folded_from['val_3', 'val_4', 'val_5']jY
+val_10
+
+
+"C
+$pkg.onnxscript.optimizer.folded_from['val_7', 'val_8', 'val_9']jé
+val_99
+
+
+
+
+
+"Á
+$pkg.onnxscript.optimizer.folded_fromæ['add_2', 'add_3', 'arange', 'arange_1', 'arange_2', 'arange_3', 'div_1', 'div_2', 'minimum', 'mul', 'mul_1', 'scalar_tensor', 'unsqueeze_2', 'unsqueeze_3', 'unsqueeze_4', 'unsqueeze_5', 'val_0', 'val_3', 'val_54', 'val_55', 'val_56', 'val_57', 'val_58', 'val_59', 'val_60', 'val_61', 'val_62', 'val_63', 'val_64', 'val_65', 'val_66', 'val_67', 'val_68', 'val_69', 'val_70', 'val_71', 'val_72', 'val_73', 'val_74', 'val_75', 'val_76', 'val_77', 'val_78', 'val_79', 'val_80', 'val_81', 'val_82', 'val_83', 'val_84', 'val_93', 'val_94', 'val_95', 'val_96', 'val_97', 'val_98']jØ
+ge
+	
+
+"ò
+$pkg.onnxscript.optimizer.folded_fromÔ['add_4', 'add_5', 'arange_2', 'arange_3', 'div_2', 'div_3', 'mul_1', 'mul_2', 'sub', 'sub_1', 'unsqueeze_6', 'val_0', 'val_3', 'val_67', 'val_68', 'val_69', 'val_70', 'val_71', 'val_72', 'val_73', 'val_74', 'val_75', 'val_76', 'val_77', 'val_78', 'val_79', 'val_80', 'val_81', 'val_82', 'val_83', 'val_85', 'val_86', 'val_87', 'val_88', 'val_89', 'val_90', 'val_91']jF
+val_102
+ "3
+$pkg.onnxscript.optimizer.folded_from['val_101']jÅ
+convert_element_type_default
+
+
+"‘
+$pkg.onnxscript.optimizer.folded_from´['add_4', 'add_5', 'arange_2', 'div_2', 'div_3', 'mul_1', 'mul_2', 'mul_3', 'sub', 'sub_1', 'val_0', 'val_3', 'val_68', 'val_69', 'val_70', 'val_71', 'val_72', 'val_73', 'val_74', 'val_75', 'val_76', 'val_77', 'val_78', 'val_79', 'val_85', 'val_86', 'val_87', 'val_88', 'val_89', 'val_90', 'val_91']jU
+val_127
+
+
+">
+$pkg.onnxscript.optimizer.folded_from['val_125', 'val_126']j
+val_0
+ j
+val_2
+ j
+val_3
+ j
+val_53
+
+
+j
+val_103
+ j
+val_104
+ j
+val_105
+ j
+val_106
+ j
+val_107
+ j
+val_108
+ j
+val_109
+ j
+val_110
+ j
+val_111
+ j
+val_112
+ j
+val_113
+ j
+val_114
+ j
+val_115
+ j
+val_116
+ j
+val_117
+ j
+val_118
+ j
+val_119
+ j
+val_120
+ j
+val_121
+ j
+val_122
+ j
+val_123
+ j
+select
+	
+
+öj
+select_1
+
+
+j
+	unsqueeze
+
+
+j
+div
+
+
+j
+slice_1
+
+
+
+öj
+getitem
+
+
+@
+öj
+relu
+
+
+@
+öj 
+	getitem_3
+
+
+@
+öj
+relu_1
+
+
+@
+öj 
+	getitem_6
+
+
+@
+öj
+add
+
+
+@
+öj
+relu_2
+
+
+@
+öj!
+	getitem_9
+
+
+Ä
+çj"
+
+getitem_12
+
+
+Ä
+çj
+relu_3
+
+
+Ä
+çj"
+
+getitem_15
+
+
+Ä
+çj
+add_1
+
+
+Ä
+çj
+relu_4
+
+
+Ä
+çj'
+unsqueeze_1
+
+
+Ä
+
+çj"
+val_92
+
+
+ç
+
+Äj*
+val_100
+
+
+
+
+
+
+Äj(
+index
+
+
+Ä
+
+
+
+j.
+masked_fill
+
+
+Ä
+
+
+
+j'
+select_2
+
+
+Ä
+
+
+j#
+select_3
+
+
+Ä
+
+j#
+select_5
+
+
+Ä
+
+j 
+add_6
+
+
+Ä
+
+j#
+select_7
+
+
+Ä
+
+j 
+add_7
+
+
+Ä
+
+j#
+select_9
+
+
+Ä
+
+j 
+add_8
+
+
+Ä
+
+j$
+	select_11
+
+
+Ä
+
+j 
+add_9
+
+
+Ä
+
+j$
+	select_13
+
+
+Ä
+
+j!
+add_10
+
+
+Ä
+
+j$
+	select_15
+
+
+Ä
+
+j!
+add_11
+
+
+Ä
+
+j$
+	select_17
+
+
+Ä
+
+j!
+add_12
+
+
+Ä
+
+j$
+	select_19
+
+
+Ä
+
+j!
+add_13
+
+
+Ä
+
+j$
+	select_21
+
+
+Ä
+
+j!
+add_14
+
+
+Ä
+
+j$
+	select_23
+
+
+Ä
+
+j!
+add_15
+
+
+Ä
+
+j$
+	select_25
+
+
+Ä
+
+j!
+add_16
+
+
+Ä
+
+j$
+	select_27
+
+
+Ä
+
+j!
+add_17
+
+
+Ä
+
+j$
+	select_29
+
+
+Ä
+
+j!
+add_18
+
+
+Ä
+
+j$
+	select_31
+
+
+Ä
+
+j!
+add_19
+
+
+Ä
+
+j$
+	select_33
+
+
+Ä
+
+j!
+add_20
+
+
+Ä
+
+j$
+	select_35
+
+
+Ä
+
+j!
+add_21
+
+
+Ä
+
+j$
+	select_37
+
+
+Ä
+
+j!
+add_22
+
+
+Ä
+
+j$
+	select_39
+
+
+Ä
+
+j!
+add_23
+
+
+Ä
+
+j$
+	select_41
+
+
+Ä
+
+j!
+add_24
+
+
+Ä
+
+j$
+	select_43
+
+
+Ä
+
+j!
+add_25
+
+
+Ä
+
+j$
+	select_45
+
+
+Ä
+
+j!
+add_26
+
+
+Ä
+
+j$
+	select_47
+
+
+Ä
+
+j!
+add_27
+
+
+Ä
+
+j 
+div_4
+
+
+Ä
+
+j
+squeeze
+
+
+Ä
+j
+view
+	
+
+Äj
+cat
+	
+
+Åj
+
+getitem_18
+	
+
+Äj
+relu_5
+	
+
+Äj
+linear_1
+	
+
+Äj
+relu_6
+	
+
+ÄÇ˚
+0pkg.torch.export.ExportedProgram.graph_signature∆
+# inputs
+p_conv1_weight: PARAMETER target='conv1.weight'
+p_conv1_bias: PARAMETER target='conv1.bias'
+p_bn1_weight: PARAMETER target='bn1.weight'
+p_bn1_bias: PARAMETER target='bn1.bias'
+p_conv2_weight: PARAMETER target='conv2.weight'
+p_conv2_bias: PARAMETER target='conv2.bias'
+p_bn2_weight: PARAMETER target='bn2.weight'
+p_bn2_bias: PARAMETER target='bn2.bias'
+p_conv3_weight: PARAMETER target='conv3.weight'
+p_conv3_bias: PARAMETER target='conv3.bias'
+p_bn3_weight: PARAMETER target='bn3.weight'
+p_bn3_bias: PARAMETER target='bn3.bias'
+p_conv4_weight: PARAMETER target='conv4.weight'
+p_conv4_bias: PARAMETER target='conv4.bias'
+p_bn4_weight: PARAMETER target='bn4.weight'
+p_bn4_bias: PARAMETER target='bn4.bias'
+p_conv5_weight: PARAMETER target='conv5.weight'
+p_conv5_bias: PARAMETER target='conv5.bias'
+p_bn5_weight: PARAMETER target='bn5.weight'
+p_bn5_bias: PARAMETER target='bn5.bias'
+p_shortcut_0_weight: PARAMETER target='shortcut.0.weight'
+p_shortcut_0_bias: PARAMETER target='shortcut.0.bias'
+p_shortcut_1_weight: PARAMETER target='shortcut.1.weight'
+p_shortcut_1_bias: PARAMETER target='shortcut.1.bias'
+p_classifier_0_weight: PARAMETER target='classifier.0.weight'
+p_classifier_0_bias: PARAMETER target='classifier.0.bias'
+p_classifier_1_weight: PARAMETER target='classifier.1.weight'
+p_classifier_1_bias: PARAMETER target='classifier.1.bias'
+p_classifier_4_weight: PARAMETER target='classifier.4.weight'
+p_classifier_4_bias: PARAMETER target='classifier.4.bias'
+p_classifier_6_weight: PARAMETER target='classifier.6.weight'
+p_classifier_6_bias: PARAMETER target='classifier.6.bias'
+b_bn1_running_mean: BUFFER target='bn1.running_mean' persistent=True
+b_bn1_running_var: BUFFER target='bn1.running_var' persistent=True
+b_bn1_num_batches_tracked: BUFFER target='bn1.num_batches_tracked' persistent=True
+b_bn2_running_mean: BUFFER target='bn2.running_mean' persistent=True
+b_bn2_running_var: BUFFER target='bn2.running_var' persistent=True
+b_bn2_num_batches_tracked: BUFFER target='bn2.num_batches_tracked' persistent=True
+b_bn3_running_mean: BUFFER target='bn3.running_mean' persistent=True
+b_bn3_running_var: BUFFER target='bn3.running_var' persistent=True
+b_bn3_num_batches_tracked: BUFFER target='bn3.num_batches_tracked' persistent=True
+b_bn4_running_mean: BUFFER target='bn4.running_mean' persistent=True
+b_bn4_running_var: BUFFER target='bn4.running_var' persistent=True
+b_bn4_num_batches_tracked: BUFFER target='bn4.num_batches_tracked' persistent=True
+b_bn5_running_mean: BUFFER target='bn5.running_mean' persistent=True
+b_bn5_running_var: BUFFER target='bn5.running_var' persistent=True
+b_bn5_num_batches_tracked: BUFFER target='bn5.num_batches_tracked' persistent=True
+b_shortcut_1_running_mean: BUFFER target='shortcut.1.running_mean' persistent=True
+b_shortcut_1_running_var: BUFFER target='shortcut.1.running_var' persistent=True
+b_shortcut_1_num_batches_tracked: BUFFER target='shortcut.1.num_batches_tracked' persistent=True
+b_classifier_1_running_mean: BUFFER target='classifier.1.running_mean' persistent=True
+b_classifier_1_running_var: BUFFER target='classifier.1.running_var' persistent=True
+b_classifier_1_num_batches_tracked: BUFFER target='classifier.1.num_batches_tracked' persistent=True
+x: USER_INPUT
+
+# outputs
+linear_2: USER_OUTPUT
+Ç8
+2pkg.torch.export.ExportedProgram.range_constraints{}B
+ 
